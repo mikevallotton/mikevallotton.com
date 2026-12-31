@@ -31,7 +31,7 @@ function platformLinks(video) {
   ].filter(([, href]) => Boolean(href));
 }
 
-function Transcript({ text, note, title }) {
+function Transcript({ text, note, title, slug }) {
   if (!text) return null;
 
   const paragraphs = text
@@ -40,7 +40,7 @@ function Transcript({ text, note, title }) {
     .filter(Boolean);
 
   return (
-    <details className="video-archive__transcript">
+    <details className="video-archive__transcript" data-mv-transcript={slug}>
       <summary>
         Read transcript<span className="sr-only"> for “{title}”</span>
       </summary>
@@ -156,6 +156,7 @@ export default function VideoArchiveList({ videos }) {
                 <p className="type-label text-library-walnut">Video link pending</p>
               )}
               <Transcript
+                slug={video.slug}
                 text={video.transcript}
                 note={video.transcriptNote}
                 title={video.title}

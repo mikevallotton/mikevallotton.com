@@ -165,7 +165,7 @@ export default function sitemap() {
       path: "/privacy",
       priority: 0.3,
       changeFrequency: "yearly",
-      lastModified: new Date("2026-08-09"),
+      lastModified: new Date("2026-12-31"),
     },
   ].map(({ path, priority, changeFrequency, lastModified }) => ({
     url: `${siteConfig.siteUrl}${path}`,

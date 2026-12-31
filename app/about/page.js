@@ -210,7 +210,8 @@ export default function AboutPage() {
         </p>
         <div className="flex flex-wrap gap-3">
           <a href={siteConfig.urls.sagepath} target="_blank" rel="noreferrer" aria-label="Work with Sagepath Reply (opens in a new tab)" className="btn btn-primary no-underline">Work with Sagepath Reply</a>
-          <a href={siteConfig.urls.linkedin} target="_blank" rel="noreferrer" aria-label="Contact me on LinkedIn (opens in a new tab)" className="btn btn-secondary no-underline">Contact me on LinkedIn</a>
+          <a href={siteConfig.urls.linkedin} target="_blank" rel="noreferrer" aria-label="Contact me on LinkedIn (opens in a new tab)" className="btn btn-secondary no-underline"
+            data-mv-event="mv_linkedin_contact" data-mv-content="about">Contact me on LinkedIn</a>
         </div>
       </section>
 

@@ -2,7 +2,7 @@ import Breadcrumbs from "../../components/Breadcrumbs";
 import ContentMeta from "../../components/ContentMeta";
 import { withPageSocial } from "../../content/metadata";
 
-const updated = "2026-08-09";
+const updated = "2026-12-31";
 
 export const metadata = withPageSocial({
   title: "Privacy",
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
         <ContentMeta
           showAuthor={false}
           updated={updated}
-          updatedLabel="August 9, 2026"
+          updatedLabel="December 31, 2026"
           className="mt-5"
         />
       </header>
@@ -35,7 +35,11 @@ export default function PrivacyPage() {
             When Google Analytics is enabled for this site, it loads by default.
             It collects information about visits and interactions, including
             pages viewed, referring pages, approximate location, and browser and
-            device information. Google Analytics uses first-party cookies to
+            device information. I also count when someone opens a video
+            transcript, clicks a prompt download or selects “Contact me on
+            LinkedIn” on the About page. These counts help me understand
+            which resources people use. I don’t see what you write on
+            LinkedIn through these reports. Google Analytics uses first-party cookies to
             distinguish visitors and sessions. I use the resulting reports only
             to review site traffic and understand which pages are useful. I do
             not use them for advertising or personalized marketing.

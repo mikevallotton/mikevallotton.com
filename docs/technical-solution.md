@@ -143,6 +143,16 @@ and the site's Google Analytics cookies are removed. A visitor can change the
 choice later through the same control. YouTube thumbnails remain third-party
 image requests and are disclosed on the privacy page.
 
+With analytics enabled, the site reports `mv_transcript_open` on an archive
+transcript opening, `mv_prompt_download` on either prompt download link and
+`mv_linkedin_contact` on the About contact button. Each includes only a public
+slug in `content_id` as an additional field. The counts measure interactions.
+They cannot establish a completed download, a read or a sent message. Keep
+automatic click and file download counts separate. An event-scoped custom
+dimension for `content_id` is optional for per-video detail. Check that GA4
+history-based automatic page views are off when using the site's manual route
+events. Verify one view per navigation and test opt-out before relying on counts.
+
 The site has no database, login, or required API credentials. `.env.local` must remain private. `.env.example` documents supported configuration.
 
 ## Development
