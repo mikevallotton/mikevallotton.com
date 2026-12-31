@@ -6,3 +6,11 @@ export const contentDates = {
   aiJobSearch: { published: "2026-08-08", modified: "2026-08-24" },
   videos: { modified: "2026-08-24" },
 };
+
+// Section updates use ISO calendar dates, so they sort in chronological order.
+export function latestVideoUpdate(sections, baseline = contentDates.videos.modified) {
+  return sections.reduce(
+    (latest, { modified }) => (modified && modified > latest ? modified : latest),
+    baseline,
+  );
+}
