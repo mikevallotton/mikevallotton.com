@@ -1,6 +1,20 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: "/ai-job-search",
+        destination: "/articles/ai-job-search",
+        permanent: true,
+      },
+      {
+        source: "/ai-thinking",
+        destination: "/ai-and-thinking",
+        permanent: true,
+      },
+    ];
+  },
   eslint: {
     // We run ESLint explicitly in CI and local release checks.
     ignoreDuringBuilds: true,

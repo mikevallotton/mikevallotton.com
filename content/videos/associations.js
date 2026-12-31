@@ -7,17 +7,20 @@ export const videoTopics = [
     "sections": [
       {
         "id": "already-changing",
+        "modified": "2026-12-31",
         "title": "AI Is Already Changing Work",
         "description": "How AI is changing tasks, hours, roles, and expectations before most organizations have fully adapted.",
         "videoIds": [
           "ai-is-changing-work-faster-than-most-people-can-process",
           "ai-isn-t-wiping-out-white-collar-work-it-s-compressing-it",
           "the-real-impact-of-ai-on-work-hours",
-          "ai-is-a-long-transition-not-a-sudden-revolution"
+          "ai-is-a-long-transition-not-a-sudden-revolution",
+          "ai-is-reshaping-work-through-a-decade-long-transition"
         ]
       },
       {
         "id": "organizations",
+        "modified": "2026-12-31",
         "title": "How Organizations Are Responding",
         "description": "How companies move from individual experimentation to governed systems, and why meaningful adoption takes time.",
         "videoIds": [
@@ -28,11 +31,15 @@ export const videoTopics = [
           "ai-governance-as-the-key-to-scalable-deployment",
           "how-executives-are-responding-to-ai-shifts",
           "personalization-as-a-governance-challenge",
-          "ai-exposed-missing-documentation"
+          "ai-exposed-missing-documentation",
+          "ai-makes-regulated-content-bottleneck-obvious",
+          "ai-adoption-requires-organizational-change",
+          "ai-adoption-starts-with-redesigning-the-work"
         ]
       },
       {
         "id": "more-valuable",
+        "modified": "2026-12-31",
         "title": "What Becomes More Valuable",
         "description": "Why judgment, coordination, process design, and learning speed become more valuable as AI accelerates execution.",
         "videoIds": [
@@ -44,7 +51,9 @@ export const videoTopics = [
           "mapping-workflows-before-applying-ai",
           "ai-expands-the-scope-of-modern-marketing-work",
           "ai-redesigns-marketing-work-through-task-automation",
-          "find-a-point-of-friction"
+          "find-a-point-of-friction",
+          "ai-efficiency-requires-a-plan-for-new-work",
+          "creating-the-work-that-comes-next-with-ai"
         ]
       },
       {
@@ -62,13 +71,16 @@ export const videoTopics = [
       },
       {
         "id": "where-heading",
+        "modified": "2026-12-31",
         "title": "Where This Is Heading",
         "description": "How AI adoption may reshape organizations over time while increasing the value of human judgment and adaptability.",
         "videoIds": [
           "ai-adoption-is-the-real-then-what-moment",
           "organizational-knowledge-may-matter-more-than-smarter-ai",
           "ai-amplifies-human-capability-rather-than-replacing-it",
-          "human-judgment-remains-the-hardest-skill-to-automate"
+          "human-judgment-remains-the-hardest-skill-to-automate",
+          "ai-productivity-requires-new-sources-of-demand",
+          "ai-optimism-depends-on-managing-the-transition"
         ]
       }
     ]
@@ -153,6 +165,7 @@ export const videoTopics = [
       },
       {
         "id": "human-cognition",
+        "modified": "2026-12-31",
         "title": "Human Cognition",
         "description": "How AI can expand exploration while cognitive offloading and overreliance risk weakening independent thought and practiced skill.",
         "videoIds": [
@@ -160,7 +173,8 @@ export const videoTopics = [
           "cognitive-offloading-and-the-risk-to-mental-models",
           "the-risk-of-ai-is-the-erosion-of-human-thinking-skills",
           "choosing-the-experiences-that-shape-who-you-become",
-          "you-can-do-anything-not-everything"
+          "you-can-do-anything-not-everything",
+          "how-ai-could-expand-human-capability-at-scale"
         ]
       },
       {
@@ -204,11 +218,13 @@ export const videoTopics = [
       },
       {
         "id": "seo-and-geo",
+        "modified": "2026-12-31",
         "title": "SEO + GEO",
         "description": "Why technical SEO remains the foundation while GEO extends content strategy toward retrieval, grounding, and citation.",
         "videoIds": [
           "how-ai-uses-web-content-and-why-analytics-feel-broken",
-          "seo-geo-and-why-declining-traffic-can-be-misleading"
+          "seo-geo-and-why-declining-traffic-can-be-misleading",
+          "geo-is-reshaping-the-scope-of-marketing-work"
         ]
       },
       {
@@ -230,16 +246,19 @@ export const videoTopics = [
     "sections": [
       {
         "id": "development-workflow",
+        "modified": "2026-12-31",
         "title": "The Development Workflow",
         "description": "How AI changes requirements, implementation, testing, and review without removing the need for disciplined engineering decisions.",
         "videoIds": [
           "why-ai-changes-the-software-development-workflow",
           "ai-shifts-software-development-toward-better-decisions",
-          "why-faster-code-does-not-mean-safer-software"
+          "why-faster-code-does-not-mean-safer-software",
+          "ai-is-changing-how-we-build-and-use-websites"
         ]
       },
       {
         "id": "developers",
+        "modified": "2026-12-31",
         "title": "Developers",
         "description": "How developer roles, learning paths, and early-career opportunities change when implementation becomes faster and more accessible.",
         "videoIds": [
@@ -247,18 +266,22 @@ export const videoTopics = [
           "the-real-value-of-junior-developers",
           "how-ai-is-reshaping-how-developers-learn",
           "building-early-career-advantage-in-an-ai-tight-job-market",
-          "domain-experts-becoming-software-founders"
+          "domain-experts-becoming-software-founders",
+          "ai-application-development-is-expanding-business-roles"
         ]
       },
       {
         "id": "engineering-leadership",
+        "modified": "2026-12-31",
         "title": "Engineering Leadership",
         "description": "How leaders preserve quality, security, accountability, and coordination when teams can produce code much faster.",
         "videoIds": [
           "accountability-and-judgment-in-ai-assisted-software-development",
           "ai-can-create-work-faster-than-it-automates-it",
           "automation-erodes-practice-and-weakens-judgment",
-          "ai-speed-needs-judgment-structure-and-audit"
+          "ai-speed-needs-judgment-structure-and-audit",
+          "platform-upgrades-start-with-making-risk-visible",
+          "80-business-users-four-hours-and-a-new-era-of-building-apps"
         ]
       }
     ]
@@ -271,22 +294,27 @@ export const videoTopics = [
     "sections": [
       {
         "id": "agents-at-work",
+        "modified": "2026-12-31",
         "title": "Agents at Work",
         "description": "Practical examples of agents coordinating information and actions across systems while people retain responsibility.",
         "videoIds": [
           "how-ai-agents-execute-work-across-systems",
           "where-ai-agents-deliver-value-in-everyday-work",
-          "how-ai-agents-shift-responsibility-in-workflows"
+          "how-ai-agents-shift-responsibility-in-workflows",
+          "ai-is-moving-from-task-automation-to-owning-the-work"
         ]
       },
       {
         "id": "reliable-agents",
+        "modified": "2026-12-31",
         "title": "Building Reliable Agents",
         "description": "How process design, data quality, permissions, evaluation, and human oversight make agent systems more dependable.",
         "videoIds": [
           "why-clear-processes-matter-for-ai-agent-success",
           "why-ai-agent-failures-stem-from-system-design",
-          "accountability-and-bottlenecks-in-ai-agent-systems"
+          "accountability-and-bottlenecks-in-ai-agent-systems",
+          "regulated-ai-needs-a-governed-workflow",
+          "human-review-should-focus-on-exceptions"
         ]
       }
     ]
