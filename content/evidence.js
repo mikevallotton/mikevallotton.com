@@ -1,4 +1,12 @@
 export const evidenceSources = {
+  cursorWorkshop: {
+    title: "80 Business Users, Four Hours, and a New Era of Building Apps",
+    publisher: "Mike Vallotton",
+    year: "2026",
+    href: "https://www.youtube.com/shorts/rJ7hI0269so",
+    description:
+      "Mike’s account of one hands-on Cursor workshop. The participant count and time describe that class, not a typical deployment timeline.",
+  },
   agenticSocForum: {
     title:
       "Agentic SOC Forum Leaders Shape the Future of Security Operations",

@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { articles, getLatestArticle } from "../content/articles.js";
+import { getAllTopicVideos, getIntroductionVideo, getLatestCatalogVideo } from "../content/videos/index.js";
 import { parseLatestYouTubeVideo, parseYouTubeFeed } from "../lib/youtubeFeedParser.js";
 
 const fixture = await readFile("scripts/fixtures/youtube-feed.xml", "utf8");
@@ -7,6 +8,20 @@ const parsedVideos = parseYouTubeFeed(fixture);
 const latestVideo = parseLatestYouTubeVideo(fixture);
 
 const errors = [];
+
+const introduction = getIntroductionVideo({ includeTranscript: true });
+const catalogVideo = getLatestCatalogVideo();
+const library = getAllTopicVideos();
+
+if (!introduction.url || !introduction.transcript || !library.some(({ slug }) => slug === introduction.slug)) {
+  errors.push("The About introduction needs a video link, transcript and library placement");
+}
+
+if (!catalogVideo?.videoId || !catalogVideo.url || library.some((video) =>
+  video.videoId && video.url && video.published > catalogVideo.published
+)) {
+  errors.push("The feed fallback should be at least as recent as the newest linked library video");
+}
 
 if (parsedVideos.length !== 2) {
   errors.push(`Expected 2 fixture videos, found ${parsedVideos.length}`);

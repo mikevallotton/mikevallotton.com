@@ -4,8 +4,9 @@ import { siteConfig } from "../../content/siteConfig";
 import { principles } from "../../content/principles";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import PrinciplesGrid from "../../components/PrinciplesGrid";
-import VideoGrid from "../../components/VideoGrid";
-import { getVideosByIds } from "../../content/videos";
+import VideoTranscript from "../../components/VideoTranscript";
+import { evidenceSources } from "../../content/evidence";
+import { getIntroductionVideo, getVideoBySlug } from "../../content/videos";
 import { withPageSocial } from "../../content/metadata";
 
 export const metadata = withPageSocial({
@@ -13,7 +14,7 @@ export const metadata = withPageSocial({
     absolute: "About Mike Vallotton | CTO and Technology Leader",
   },
   description:
-    "Mike Vallotton is CTO at Sagepath Reply, with experience in software engineering, architecture, enterprise technology, and applied AI since 1996.",
+    "Meet Mike Vallotton, software engineer and CTO at Sagepath Reply. Watch his introduction and explore his AI workshops, speaking and advisory work.",
   alternates: {
     canonical: "/about",
   },
@@ -49,14 +50,10 @@ const structuredData = {
   ],
 };
 
-const videoIds = [
-  "ai-is-changing-work-faster-than-most-people-can-process",
-  "teaching-at-porsche",
-  "where-ai-is-overestimated-and-underestimated-today",
-];
-const videos = getVideosByIds(videoIds);
-
 export default function AboutPage() {
+  const introduction = getIntroductionVideo({ includeTranscript: true });
+  const porsche = getVideoBySlug("teaching-at-porsche");
+
   return (
     <div className="about-page">
       <script
@@ -69,14 +66,38 @@ export default function AboutPage() {
           <p className="eyebrow text-library-walnut">Engineer / CTO / Translator</p>
           <h1>About Mike Vallotton</h1>
           <p className="about-hero__lead">
-            I spend most of my time translating between groups that speak different languages: executive leaders, delivery teams, technologists, and now AI systems.
+            I’ve spent more than 30 years building software for people.
+            What excites me now is how much you can build without people like me.
           </p>
-          <p className="mt-6 text-library-muted max-w-prose">
-            I&apos;ve worked professionally in technology since 1996, beginning in database administration and hands-on software development before moving through enterprise consulting and architecture into technology leadership. I joined Sagepath Reply as an architect in 2013 and became Chief Technology Officer in 2021.
+          <p className="about-hero__bio text-library-muted">
+            As Chief Technology Officer at Sagepath Reply, I spend much of my
+            time translating between executives, delivery teams, engineers
+            and, increasingly, AI systems.
           </p>
-          <p className="text-library-muted max-w-prose">
-            Today my work sits at the intersection of enterprise digital experience, software architecture, AI, and the redesign of how people and organizations work. That progression still shapes how I approach emerging technology: it has to operate inside real systems, teams, and constraints.
+          <p className="mt-4 max-w-prose">
+            If AI helps us do so much more, how do we make sure our lives
+            actually get better?
           </p>
+          <div className="about-introduction">
+            <a
+              className="btn about-video-link"
+              href={introduction.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Watch ${introduction.title} on YouTube, ${introduction.duration} (opens in a new tab)`}
+            >
+              <svg aria-hidden="true" viewBox="0 0 14 16" width="13" height="13">
+                <path d="M1 0L14 8 1 16Z" />
+              </svg>
+              {introduction.title}
+              <span className="about-introduction__duration">{introduction.duration} ↗</span>
+            </a>
+            <VideoTranscript video={introduction} />
+          </div>
+          <nav className="intro-links" aria-label="About Mike">
+            <a href="#teaching-and-speaking">Teaching and speaking <span aria-hidden="true">↓</span></a>
+            <a href="#work-with-me">Work with me <span aria-hidden="true">↓</span></a>
+          </nav>
         </div>
         <div className="about-portrait">
           <div className="about-portrait__orbit" aria-hidden="true" />
@@ -92,66 +113,154 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-section about-section--photo">
-        <div className="about-section__art">
-          <Image
-            src="/images/mike-vallotton-teaching-ai-workshop.jpg"
-            alt="Mike Vallotton teaching a workshop with a presentation screen and participants in the room."
-            fill
-            sizes="(min-width: 768px) 48vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <h2 className="text-2xl font-semibold tracking-tight">Building AI fluency</h2>
-        <p className="text-library-muted max-w-prose">
-          I create clear, grounded content that helps people understand AI, use it well, and become meaningfully more capable at work and in everyday life. My goal is to teach the thinking, habits, and hands-on skills that make AI genuinely useful.
-        </p>
-        <p className="text-sm text-library-muted">
-          Start with <Link href="/ai-fundamentals" className="topic-destination-link">AI Fundamentals</Link>.
-        </p>
-      </section>
-
-      <section className="about-section about-section--videos">
-        <h2 className="text-2xl font-semibold tracking-tight">Teaching and speaking</h2>
-        <div className="about-section__body">
-          <p className="text-library-muted max-w-prose">
-            I teach and speak about practical AI adoption, agentic workflows, digital experience, and the changing nature of knowledge work. The emphasis is not simply on what AI can generate, but on the information, architecture, governance, and human judgment required to use it responsibly.
+      <section className="about-section about-teaching" id="teaching-and-speaking" tabIndex={-1}>
+        <div>
+          <div className="eyebrow">Workshops and talks</div>
+          <h2>Teaching and speaking</h2>
+          <p>
+            I teach and speak about how people build AI fluency, how teams put
+            AI agents to work and how AI changes the way customers find and
+            interact with companies.
           </p>
-          <p className="mt-4 text-library-muted max-w-prose">
-            At the 2026 Gartner Marketing Symposium/Xpo, I helped lead the CMO Boardroom roundtable{" "}
+          <p>
+            In one workshop, more than 80 business users built and deployed
+            applications with Cursor in about four hours. The client’s IT team
+            had already worked out what data each app could access and what
+            checks it had to pass. That let people focus on a problem they
+            understood better than I did.
+          </p>
+          <div className="about-teaching__actions">
+            <a
+              className="btn about-video-link"
+              href={evidenceSources.cursorWorkshop.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Watch the workshop recap on YouTube (opens in a new tab)"
+            >
+              Watch the workshop recap <span aria-hidden="true">↗</span>
+            </a>
+            <a className="intro-link" href="#work-with-me">Work with me <span aria-hidden="true">↓</span></a>
+          </div>
+          <div className="about-teaching__links">
+            <a href={porsche.url} target="_blank" rel="noreferrer" aria-label="Teaching at Porsche on YouTube (opens in a new tab)">
+              {porsche.title} <span aria-hidden="true">↗</span>
+            </a>
             <a
               href="https://sagepath-reply.com/blog/news/gartner-marketing-symposium-2026/"
               target="_blank"
               rel="noreferrer"
-              aria-label="AI-Native Marketing: What Every CMO Must Do Now (opens in a new tab)"
+              aria-label="Gartner CMO Boardroom at the 2026 Marketing Symposium (opens in a new tab)"
             >
-              AI-Native Marketing: What Every CMO Must Do Now
+              Gartner CMO Boardroom <span aria-hidden="true">↗</span>
             </a>
-            , exploring the Agentic Web, generative engine optimization, organizational AI adoption, and how AI-mediated discovery is changing marketing operations and customer journeys.
+            <Link href="/ai-fundamentals" className="topic-destination-link">
+              AI Fundamentals <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+        <div className="about-teaching__photo">
+          <Image
+            src="/images/mike-vallotton-teaching-ai-workshop.jpg"
+            alt="Mike Vallotton teaching an AI workshop."
+            fill
+            sizes="(min-width: 841px) 44vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </section>
+
+      <section className="about-cta panel" id="work-with-me" tabIndex={-1}>
+        <h2>Work with me</h2>
+        <div className="about-cta__options">
+          <div>
+            <h3>Enterprise work</h3>
+            <p>
+              I work with large organizations on technology strategy, software
+              architecture and AI adoption through my role at Sagepath Reply.
+            </p>
+            <a
+              href={siteConfig.urls.sagepath}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Work with Sagepath Reply (opens in a new tab)"
+              className="btn btn-primary no-underline"
+            >
+              Work with Sagepath Reply
+            </a>
+          </div>
+          <div>
+            <h3>Speaking, workshops and advisory</h3>
+            <p>
+              If you’re planning a talk or workshop, tell me about your audience.
+              I also advise a select number of small businesses independently.
+            </p>
+            <a
+              href={siteConfig.urls.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Contact me on LinkedIn (opens in a new tab)"
+              className="btn btn-secondary no-underline"
+              data-mv-event="mv_linkedin_contact"
+              data-mv-content="about"
+            >
+              Contact me on LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-section about-section--photo">
+        <div>
+          <h2 className="mb-5 text-4xl font-semibold tracking-tight md:text-5xl">My role</h2>
+          <p>
+            I started working in technology in 1996, first in database administration
+            and software development, then in enterprise consulting and architecture.
+            I joined Sagepath Reply as an architect in 2013 and became CTO in 2021.
           </p>
-          <VideoGrid videos={videos} />
+          <p>
+            Today my work spans enterprise software architecture, digital
+            customer experiences and technology strategy. At the 2026 Gartner
+            Marketing Symposium/Xpo, I helped lead a CMO Boardroom roundtable
+            on how AI is changing marketing and the way people discover companies.
+          </p>
+        </div>
+        <div className="about-section__art">
+          <Image
+            src="/images/mike-vallotton-gartner-cmo-boardroom-2026.jpg"
+            alt="Mike Vallotton beside the CMO Boardroom session sign at the 2026 Gartner Marketing Symposium/Xpo."
+            fill
+            sizes="(min-width: 841px) 48vw, 100vw"
+            className="object-cover"
+          />
         </div>
       </section>
 
       <section className="about-section about-section--dark">
-        <h2 className="text-2xl font-semibold tracking-tight">Why now</h2>
-        <p className="text-library-muted max-w-prose">
-          AI has reached a new equilibrium: practical capability. Teams are already feeling the effects, and early adopters are pulling ahead because capability compounds. The habits you build now determine whether you fall behind or move ahead of the curve.
-        </p>
-      </section>
-
-      <section className="about-section">
-        <h2 className="text-2xl font-semibold tracking-tight">Judgment remains human</h2>
-        <p className="text-library-muted max-w-prose">
-          AI can generate options and make bounded choices inside systems people design, but it cannot determine the values, responsibilities, and consequences that define sound human judgment. I focus on strengthening that judgment while using AI to remove friction.
-        </p>
-      </section>
-
-      <section className="about-section">
-        <h2 className="text-2xl font-semibold tracking-tight">Closing the habit gap</h2>
-        <p className="text-library-muted max-w-prose">
-          The main barrier is habits, not knowledge. Most people still work the way they did before AI existed, and organizations adapt even more slowly. I teach clarity, iteration, structure, reasoning, and tool usage: a modern workflow where human judgment and machine capability work together.
-        </p>
+        <h2>How I think</h2>
+        <div className="about-section__body space-y-4">
+          <p>
+            You can leave an AI workshop excited on Friday and be back to your
+            old habits by Monday.
+          </p>
+          <p>
+            That’s why I suggest starting with a problem you know well and
+            encounter often. You know what a good result looks like, you can
+            spot mistakes and you’ll get another chance to try it.
+          </p>
+          <p>
+            For a team, AI governance starts with deciding what information an
+            agent can use, which decisions need a person’s judgment and who’s
+            responsible for the outcome.
+          </p>
+          <p>
+            If AI helps a team finish a week’s work by Thursday, what happens
+            to Friday? Filling it with more work is a management decision,
+            even if nobody remembers making it.
+          </p>
+          <Link href="/videos" className="inline-block border-b-2 border-library-brassText font-semibold text-library-paper no-underline">
+            Browse videos <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </section>
 
       <section className="about-section about-section--principles">
@@ -159,33 +268,7 @@ export default function AboutPage() {
         <PrinciplesGrid items={principles} />
       </section>
 
-      <section className="about-section about-section--dark">
-        <h2 className="text-2xl font-semibold tracking-tight">What I&apos;m not doing</h2>
-        <p className="text-library-muted max-w-prose">
-          I&apos;m not interested in AI theater, isolated pilots without ownership, or tool-of-the-week content. I&apos;m focused on durable workflows, governance, and the habits that compound.
-        </p>
-      </section>
-
-      <section className="about-section about-section--photo about-section--photo-left">
-        <div className="about-section__art">
-          <Image
-            src="/images/mike-vallotton-gartner-cmo-boardroom-2026.jpg"
-            alt="Mike Vallotton beside the CMO Boardroom session sign at the 2026 Gartner Marketing Symposium/Xpo."
-            fill
-            sizes="(min-width: 768px) 48vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <h2 className="text-2xl font-semibold tracking-tight">My role</h2>
-        <p className="text-library-muted max-w-prose">
-          I&apos;m an engineer and CTO whose work spans technical architecture, enterprise delivery, team leadership, and applied AI. I translate emerging capabilities into practical decisions, workflows, and systems that can hold up under real organizational constraints. My perspective comes from building and leading the work.
-        </p>
-        <p className="mt-4 text-sm text-library-muted max-w-prose">
-          At the 2026 Gartner Marketing Symposium/Xpo, I helped lead a CMO Boardroom roundtable on AI-native marketing and the Agentic Web.
-        </p>
-      </section>
-
-      <section className="space-y-4">
+      <section className="space-y-4 pt-10">
         <h2 className="text-2xl font-semibold tracking-tight">Editorial approach</h2>
         <p className="text-library-muted max-w-prose">
           This site reflects my professional experience, analysis, and point of
@@ -202,19 +285,6 @@ export default function AboutPage() {
           .
         </p>
       </section>
-
-      <section className="about-cta panel space-y-3">
-        <h2 className="text-xl font-semibold tracking-tight">Work with me</h2>
-        <p className="text-library-ink max-w-prose">
-          I work with large organizations and enterprise transformation initiatives through my role at Sagepath Reply. I also independently consider select advisory work with small businesses, along with speaking, teaching, and workshop opportunities.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <a href={siteConfig.urls.sagepath} target="_blank" rel="noreferrer" aria-label="Work with Sagepath Reply (opens in a new tab)" className="btn btn-primary no-underline">Work with Sagepath Reply</a>
-          <a href={siteConfig.urls.linkedin} target="_blank" rel="noreferrer" aria-label="Contact me on LinkedIn (opens in a new tab)" className="btn btn-secondary no-underline"
-            data-mv-event="mv_linkedin_contact" data-mv-content="about">Contact me on LinkedIn</a>
-        </div>
-      </section>
-
     </div>
   );
 }
