@@ -227,6 +227,8 @@ export default function AiJobSearchPage() {
           <div className="mt-9 flex flex-wrap gap-3">
             <a
               href={aiJobSearchPromptDownloadPath}
+              data-mv-event="mv_prompt_download"
+              data-mv-content="ai-job-search"
               download
               className="btn btn-primary no-underline"
             >
@@ -454,6 +456,8 @@ export default function AiJobSearchPage() {
           <div className="flex flex-col items-start gap-3">
             <a
               href={aiJobSearchPromptDownloadPath}
+              data-mv-event="mv_prompt_download"
+              data-mv-content="ai-job-search"
               download
               className="btn btn-primary no-underline"
             >

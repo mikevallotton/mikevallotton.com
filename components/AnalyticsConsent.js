@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { observeContent } from "./contentAnalytics";
 
 const CONSENT_KEY = "mv-analytics-consent";
 const CONSENT_VERSION = "v1";
@@ -101,6 +102,15 @@ export default function AnalyticsConsent({ measurementId }) {
       page_title: document.title,
     });
   }, [consent, measurementId, pathname]);
+
+  useEffect(() => {
+    if (consent !== "accepted" || !measurementId) return;
+    return observeContent(document, (name, fields) => {
+      if (!window[`ga-disable-${measurementId}`]) {
+        window.gtag?.("event", name, fields);
+      }
+    });
+  }, [consent, measurementId]);
 
   function choose(value) {
     writeConsent(value);

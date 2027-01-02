@@ -249,6 +249,8 @@ export default function NewsInvestigatorPage() {
             </a>
             <a
               href={promptDownloadUrl}
+              data-mv-event="mv_prompt_download"
+              data-mv-content="news-investigator"
               download
               className="btn btn-secondary no-underline"
             >
@@ -521,6 +523,8 @@ export default function NewsInvestigatorPage() {
             </a>
             <a
               href={promptDownloadUrl}
+              data-mv-event="mv_prompt_download"
+              data-mv-content="news-investigator"
               download
               className="text-sm font-semibold"
             >
