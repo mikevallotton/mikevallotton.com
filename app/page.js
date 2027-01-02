@@ -2,6 +2,7 @@ import Link from "next/link";
 import { siteConfig } from "../content/siteConfig";
 import { principles } from "../content/principles";
 import { getLatestArticle } from "../content/articles";
+import { getIntroductionVideo } from "../content/videos";
 import { getLatestYouTubeVideo } from "../lib/youtubeFeed";
 import LatestContent from "../components/LatestContent";
 import PrinciplesGrid from "../components/PrinciplesGrid";
@@ -71,6 +72,7 @@ const structuredData = {
 export default async function HomePage() {
   const latestArticle = getLatestArticle();
   const latestVideo = await getLatestYouTubeVideo();
+  const introduction = getIntroductionVideo();
 
   return (
     <div>
@@ -80,34 +82,27 @@ export default async function HomePage() {
       />
 
       <div className="home-intro">
-        <section className="home-hero relative flex min-h-[calc(100svh-7rem)] flex-col justify-between overflow-hidden pb-14 pt-2 md:pb-16 md:pt-8">
+        <section className="home-hero relative overflow-hidden">
           <div className="hero-orbit hero-orbit--one" aria-hidden="true" />
           <div className="hero-orbit hero-orbit--two" aria-hidden="true" />
           <p className="eyebrow relative z-10 text-library-walnut">
             AI fluency, work, and human capability
           </p>
-          <div className="relative z-10 mt-auto pt-20">
+          <div className="home-hero__copy relative z-10">
             <h1 className="hero-title max-w-6xl font-semibold">
               Become more<br />capable <em>with AI.</em>
             </h1>
-            <p className="mt-7 max-w-3xl text-xl leading-relaxed text-library-ink md:text-2xl lg:max-w-[46rem] xl:max-w-3xl">
-              Clear, grounded guidance to help you understand AI, use it well,
-              and develop the thinking, habits, and hands-on skills that make it
-              genuinely useful—at work and in everyday life.
+            <p className="text-xl leading-relaxed text-library-ink md:text-2xl">
+              Learn how AI works. Build the habits and hands-on skills to ask
+              better questions, check the answers and put what you learn to use
+              at work and in everyday life.
             </p>
-            <p className="mt-6 max-w-2xl leading-relaxed text-library-muted lg:max-w-[42rem] xl:max-w-2xl">
-              I&apos;m Mike Vallotton, Chief Technology Officer at Sagepath Reply.
-              I&apos;ve worked professionally in technology since 1996, progressing
-              from hands-on software development and architecture into technology
-              strategy, team leadership, and enterprise delivery.
-            </p>
-            <p className="mt-5 max-w-2xl leading-relaxed text-library-muted lg:max-w-[42rem] xl:max-w-2xl">
-              This site answers practical questions about how AI works, how it
-              changes professional work, where automation creates value, and
-              where human judgment remains essential.
+            <p className="text-library-muted md:text-lg">
+              I’m Mike Vallotton, CTO at Sagepath Reply, and I’ve been building
+              software since 1996.
             </p>
           </div>
-          <div className="relative z-10 mt-9 flex flex-wrap gap-3">
+          <div className="home-hero__actions relative z-10 flex flex-wrap">
             <Link href="/ai-fundamentals" className="topic-destination-link btn btn-primary no-underline">
               Start building AI fluency
             </Link>
@@ -115,12 +110,16 @@ export default async function HomePage() {
               Explore all topics
             </Link>
           </div>
+          <nav className="intro-links" aria-label="More from Mike">
+            <Link href="/about">Meet Mike <span aria-hidden="true">→</span></Link>
+            <Link href="/videos">Browse videos <span aria-hidden="true">→</span></Link>
+          </nav>
         </section>
 
         <section className="home-latest-section" aria-label="Latest from Mike">
           <LatestContent
             article={latestArticle}
-            video={latestVideo}
+            video={latestVideo?.videoId === introduction.videoId ? introduction : latestVideo}
             heading="Latest from Mike"
             headingId="home-latest-content-title"
             headingLevel="h2"

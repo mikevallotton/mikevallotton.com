@@ -90,6 +90,8 @@ export default function MotionSystem() {
       let revealObserver;
       const context = gsap.context(() => {
         gsap.utils.toArray(".motion-section").forEach((section) => {
+          // Keep About's jump targets fixed while their contents animate in.
+          if (section.matches(".about-page section[id]")) return;
           gsap.fromTo(
             section,
             { y: 48 },

@@ -71,6 +71,17 @@ export function getVideoBySlug(slug, { includeTranscript = false } = {}) {
   return includeTranscript ? withTranscript(video) : video;
 }
 
+export function getIntroductionVideo(options) {
+  const video = getVideoBySlug("why-i-talk-about-ai", options);
+  return { ...video, duration: "1:24" };
+}
+
+export function getLatestCatalogVideo() {
+  return readVideoRecords()
+    .filter((video) => video.videoId && video.url)
+    .sort(compareVideosByPublishedDesc)[0] ?? null;
+}
+
 export function getVideosByIds(videoIds = [], options = {}) {
   return videoIds
     .map((id) => getVideoBySlug(id, options))

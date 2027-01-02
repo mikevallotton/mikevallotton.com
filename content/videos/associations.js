@@ -71,7 +71,7 @@ export const videoTopics = [
       },
       {
         "id": "where-heading",
-        "modified": "2026-12-31",
+        "modified": "2027-01-02",
         "title": "Where This Is Heading",
         "description": "How AI adoption may reshape organizations over time while increasing the value of human judgment and adaptability.",
         "videoIds": [
@@ -80,7 +80,8 @@ export const videoTopics = [
           "ai-amplifies-human-capability-rather-than-replacing-it",
           "human-judgment-remains-the-hardest-skill-to-automate",
           "ai-productivity-requires-new-sources-of-demand",
-          "ai-optimism-depends-on-managing-the-transition"
+          "ai-optimism-depends-on-managing-the-transition",
+          "why-i-talk-about-ai"
         ]
       }
     ]

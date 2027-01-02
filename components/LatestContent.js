@@ -81,7 +81,9 @@ function VideoLatestCard({ video }) {
         </span>
       </span>
       <span className="latest-content-card__body">
-        <span className="latest-content-card__label">Latest video</span>
+        <span className="latest-content-card__label">
+          Latest video{video.duration && ` · ${video.duration}`}
+        </span>
         <span className="latest-content-card__title">{video.title}</span>
         <span className="latest-content-card__description">
           {previewText(video.description)}
