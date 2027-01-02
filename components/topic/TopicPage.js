@@ -2,6 +2,7 @@ import Breadcrumbs from "../Breadcrumbs";
 import FurtherReading from "../FurtherReading";
 import JsonLd from "../JsonLd";
 import ContentContinuation from "../ContentContinuation";
+import { latestVideoUpdate } from "../../content/dates";
 import {
   compareVideosByPublishedDesc,
   getVideoSection,
@@ -40,6 +41,16 @@ export default function TopicPage({
   sidebar,
 }) {
   const videoTopic = getVideoTopicBySourcePath(path);
+  const dateModified = latestVideoUpdate(videoTopic?.sections ?? [], articleSchema.dateModified);
+  const heroDates = dateModified > articleSchema.dateModified
+    ? {
+        updated: dateModified,
+        updatedLabel: new Date(dateModified).toLocaleDateString("en-US", {
+          dateStyle: "long",
+          timeZone: "UTC",
+        }),
+      }
+    : {};
   const sectionsWithVideos = sections.map((section) => {
     const archiveSection = getVideoSection(videoTopic, section.id);
     const videos = getSectionVideos(section, archiveSection);
@@ -49,10 +60,10 @@ export default function TopicPage({
 
   return (
     <article className={`topic-page topic--${topicKey}`}>
-      <JsonLd data={articleSchema} />
+      <JsonLd data={{ ...articleSchema, dateModified }} />
       <JsonLd data={faqSchema} />
       <Breadcrumbs current={breadcrumb} path={path} />
-      <TopicHero {...hero} />
+      <TopicHero {...hero} {...heroDates} />
       <TopicAudience
         items={audience}
         eyebrow={audienceEyebrow}

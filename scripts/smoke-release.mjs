@@ -3,15 +3,29 @@ import {
   getVideoArchivePath,
   getVideosForTopic,
   pageCountForVideos,
+  videoArchivePageSize,
   videoTopics,
 } from "../content/videos/index.js";
 
-function paginationPaths(basePath, pageCount) {
-  return Array.from(
-    { length: Math.max(0, pageCount - 1) },
-    (_, index) => `${basePath}/page/${index + 2}`,
-  );
+const archiveRanges = new Map();
+
+function archivePaths(basePath, videos) {
+  const pageCount = pageCountForVideos(videos);
+  return Array.from({ length: pageCount }, (_, index) => {
+    const path = index === 0 ? basePath : `${basePath}/page/${index + 1}`;
+    if (pageCount > 1) {
+      const start = index * videoArchivePageSize;
+      const end = Math.min(start + videoArchivePageSize, videos.length);
+      archiveRanges.set(path, `Showing ${start + 1}–${end} of ${videos.length} videos`);
+    }
+    return path;
+  });
 }
+
+const legacyRedirects = [
+  ["/ai-job-search", "/articles/ai-job-search"],
+  ["/ai-thinking", "/ai-and-thinking"],
+];
 
 const baseUrl = process.argv[2] || process.env.SMOKE_BASE_URL;
 
@@ -39,14 +53,9 @@ const routes = [
   "/articles/ai-job-search/examples/local-small-employer",
   "/articles/news-investigator",
   "/articles/agentic-soc-enterprise-ai",
-  "/videos",
-  ...paginationPaths("/videos", pageCountForVideos(getAllTopicVideos())),
+  ...archivePaths("/videos", getAllTopicVideos()),
   ...videoTopics.flatMap((topic) => [
-    getVideoArchivePath(topic),
-    ...paginationPaths(
-      getVideoArchivePath(topic),
-      pageCountForVideos(getVideosForTopic(topic)),
-    ),
+    ...archivePaths(getVideoArchivePath(topic), getVideosForTopic(topic)),
     ...topic.sections.map((section) => getVideoArchivePath(topic, section)),
   ]),
   "/clarity-before-tools",
@@ -138,7 +147,23 @@ function assertLatestContent(path, html) {
 try {
   for (const path of routes) {
     const response = await assertStatus(path, 200);
-    assertPageMetadata(path, await response.text());
+    const html = await response.text();
+    assertPageMetadata(path, html);
+    if (archiveRanges.has(path) && !html.includes(archiveRanges.get(path))) {
+      throw new Error(`${path} did not describe its visible result range`);
+    }
+  }
+
+  for (const [source, destination] of legacyRedirects) {
+    for (const query of ["", "?utm_source=youtube&utm_campaign=ai&utm_content=shorts"]) {
+      const response = await assertStatus(source + query, 308);
+      const location = response.headers.get("location");
+      const expected = new URL(destination + query, baseUrl);
+      if (!location || new URL(location, baseUrl).href !== expected.href) {
+        throw new Error(`${source}${query} redirected to ${location}, expected ${expected.href}`);
+      }
+    }
+    await assertStatus(source + "/not-a-page", 404);
   }
 
   await assertStatus("/videos/not-a-topic", 404);
@@ -161,8 +186,15 @@ try {
   }
 
   const sitemap = await assertStatus("/sitemap.xml", 200);
-  if (!/<(urlset|sitemapindex)/i.test(await sitemap.text())) {
-    throw new Error("/sitemap.xml did not contain a sitemap payload");
+  const sitemapXml = await sitemap.text();
+  const sitemapPaths = new Set(
+    Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => new URL(match[1]).pathname),
+  );
+  for (const path of routes) {
+    if (!sitemapPaths.has(path)) throw new Error(`${path} is missing from the sitemap`);
+  }
+  for (const [source] of legacyRedirects) {
+    if (sitemapPaths.has(source)) throw new Error(`${source} should not appear in the sitemap`);
   }
 
   const indexNowKey = "2dc41532e2834fd3a4a01128a834d55d";
@@ -206,9 +238,6 @@ try {
 
   const videoArchivePageTwo = await assertStatus("/videos/page/2", 200);
   const videoArchivePageTwoHtml = await videoArchivePageTwo.text();
-  if (!videoArchivePageTwoHtml.includes("Showing 19–36 of 87 videos")) {
-    throw new Error("/videos/page/2 did not describe its visible result range");
-  }
   if (/href="\/videos"[^>]*aria-current="page"/i.test(videoArchivePageTwoHtml)) {
     throw new Error("/videos/page/2 incorrectly marks /videos as the current page");
   }

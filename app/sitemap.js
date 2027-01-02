@@ -1,5 +1,5 @@
 import { siteConfig } from "../content/siteConfig";
-import { contentDates } from "../content/dates";
+import { contentDates, latestVideoUpdate } from "../content/dates";
 import {
   getAllTopicVideos,
   getVideoArchivePath,
@@ -15,45 +15,25 @@ function paginationPaths(basePath, pageCount) {
   );
 }
 
+function videoArchiveEntry(path, modified = contentDates.videos.modified) {
+  return {
+    path,
+    priority: 0.6,
+    changeFrequency: "monthly",
+    lastModified: new Date(modified),
+  };
+}
+
 export default function sitemap() {
+  const libraryModified = latestVideoUpdate(videoTopics.flatMap((topic) => topic.sections));
   return [
     { path: "", priority: 1, changeFrequency: "weekly" },
-    {
-      path: "/ai-and-work",
+    ...videoTopics.map((topic) => ({
+      path: topic.sourcePath,
       priority: 0.9,
       changeFrequency: "monthly",
-      lastModified: new Date(contentDates.topics.modified),
-    },
-    {
-      path: "/ai-agents",
-      priority: 0.9,
-      changeFrequency: "monthly",
-      lastModified: new Date(contentDates.topics.modified),
-    },
-    {
-      path: "/ai-fundamentals",
-      priority: 0.9,
-      changeFrequency: "monthly",
-      lastModified: new Date(contentDates.topics.modified),
-    },
-    {
-      path: "/ai-search-and-geo",
-      priority: 0.9,
-      changeFrequency: "monthly",
-      lastModified: new Date(contentDates.topics.modified),
-    },
-    {
-      path: "/software-development-and-ai",
-      priority: 0.9,
-      changeFrequency: "monthly",
-      lastModified: new Date(contentDates.topics.modified),
-    },
-    {
-      path: "/ai-and-thinking",
-      priority: 0.9,
-      changeFrequency: "monthly",
-      lastModified: new Date(contentDates.topics.modified),
-    },
+      lastModified: new Date(latestVideoUpdate(topic.sections, contentDates.topics.modified)),
+    })),
     {
       path: "/articles/news-investigator",
       priority: 0.8,
@@ -106,29 +86,26 @@ export default function sitemap() {
       path: "/videos",
       priority: 0.7,
       changeFrequency: "weekly",
-      lastModified: new Date(contentDates.videos.modified),
+      lastModified: new Date(libraryModified),
     },
     ...paginationPaths("/videos", pageCountForVideos(getAllTopicVideos())).map((path) => ({
       path,
       priority: 0.5,
       changeFrequency: "weekly",
-      lastModified: new Date(contentDates.videos.modified),
+      lastModified: new Date(libraryModified),
     })),
-    ...videoTopics.flatMap((topic) =>
-      [
-        getVideoArchivePath(topic),
-        ...paginationPaths(
-          getVideoArchivePath(topic),
-          pageCountForVideos(getVideosForTopic(topic)),
+    ...videoTopics.flatMap((topic) => {
+      const path = getVideoArchivePath(topic);
+      const modified = latestVideoUpdate(topic.sections);
+      const pageCount = pageCountForVideos(getVideosForTopic(topic));
+      return [
+        videoArchiveEntry(path, modified),
+        ...paginationPaths(path, pageCount).map((page) => videoArchiveEntry(page, modified)),
+        ...topic.sections.map((section) =>
+          videoArchiveEntry(getVideoArchivePath(topic, section), section.modified),
         ),
-        ...topic.sections.map((section) => getVideoArchivePath(topic, section)),
-      ].map((path) => ({
-        path,
-        priority: 0.6,
-        changeFrequency: "monthly",
-        lastModified: new Date(contentDates.videos.modified),
-      })),
-    ),
+      ];
+    }),
     {
       path: "/clarity-before-tools",
       priority: 0.8,
